@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С днём рождения, Шайлушай!</title>
+  <meta name="description" content="Небольшой сайт для одного замечательного Шайлушая.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F4EC">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shailushai Day">
+  <meta property="og:title" content="С днём рождения, Шайлушай!">
+  <meta property="og:description" content="Небольшой сайт для одного замечательного Шайлушая.">
+  <meta property="og:image" content="assets/images/preview.jpg">
+  <meta property="og:image:alt" content="Кот в праздничном колпаке поздравляет Бану">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cat" viewBox="0 0 24 24"><path d="m3 10 .4-7 5 3a15 15 0 0 1 7 0l5-3 .5 7C27 25-3 25 3 10Z"/><path d="M8 12v1m8-1v1m-5 2h2l-1 1z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="heart" viewBox="0 0 80 74"><path d="M40 67C32 55 0 37 7 16Q16-3 39 23C60-9 83 11 70 33Q61 49 40 67Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 60 70"><path d="M31 4Q28 31 5 35Q27 37 30 65Q33 38 55 34Q32 31 31 4Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="assets/images/decorations/logo.svg" alt="">Shailushai Day</div>
+    <button id="sound" aria-pressed="false" title="Музыка и мяуканье">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+      <span>Звук выкл.</span>
+    </button>
+    <audio id="music" src="assets/audio/music.mp3" loop preload="none"></audio>
+    <audio id="meow" src="assets/audio/meow.mp3" preload="none"></audio>
+    <span class="sr" role="status" id="soundStatus"></span>
+  </header>
+  <main>
+    <section id="gate" class="cover" aria-labelledby="question">
+      <div class="corners" aria-hidden="true">
+        <div class="scrap check"></div><div class="scrap rose"></div>
+        <img class="peek" src="assets/images/decorations/kitten.svg" alt="">
+        <svg class="loop ink" viewBox="0 0 190 120"><path d="M-6 93C37 98 104 54 85 33C61 7 34 108 104 79Q139 66 173 17m-36 9 37-11-4 34"/></svg>
+        <svg class="scribble ink" viewBox="0 0 105 91"><path d="M54 83C37 63-6 23 15 12Q33 6 53 45C87-24 129 16 55 78Q46 73 36 62M55 76Q63 70 72 57"/></svg>
+        <div class="sparks"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></div>
+        <div class="tracks"><img src="favicon.svg" alt=""><img src="favicon.svg" alt=""></div>
+      </div>
+      <div class="checkpoint">
+        <div class="portrait polaroid">
+          <div class="crop"><img id="guard" src="assets/images/cats/7.webp" alt="Очень серьёзный пушистый кот смотрит исподлобья" fetchpriority="high"></div>
+          <span class="tape"></span>
+          <svg class="ink rays" viewBox="0 0 70 74" aria-hidden="true"><path d="M48 29 39 4M29 41 5 24M26 60 8 59"/></svg>
+          <img class="sticker" src="assets/images/decorations/star.svg" alt="">
+          <svg class="ink miniheart" aria-hidden="true"><use href="#heart"/></svg>
+          <div class="annotation">фейс-контроль
+            <svg class="ink" viewBox="0 0 145 75" aria-hidden="true"><path d="M131 6Q126 51 68 51C28 52 51 8 77 30C95 49 51 74 6 53M22 43 5 52 18 69"/></svg>
+          </div>
+        </div>
+        <h1 id="question" tabindex="-1">Так, стоп. Ты <span class="marked"><span data-name>Бану</span>?</span></h1>
+        <div class="actions">
+          <button id="yes" class="btn"><img src="favicon.svg" alt=""><span>Да, я <span data-nick>Шайлушай</span></span></button>
+          <button id="no" class="btn white"><svg aria-hidden="true"><use href="#cat"/></svg>Нет, я кот</button>
+        </div>
+      </div>
+      <noscript>Чтобы кот смог пропустить тебя, включи JavaScript.</noscript>
+    </section>
+
+    <div id="album" hidden>
+      <section id="hello" class="cover">
+        <div class="intro">
+          <div class="copy">
+            <h1 tabindex="-1">С днём<br> рождения,<br> <span class="marked"><span data-nick>Шайлушай</span>!</span></h1>
+            <p>Сегодня официально разрешается ничего не делать, есть вкусняшки и принимать поздравления.</p>
+            <a class="btn" href="#news">Листай, там ещё есть <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="party">
+            <div class="polaroid"><img src="assets/images/cats/101.webp" alt="Рыжий именинник в колпаке" loading="lazy"><span class="tape"></span></div>
+            <div class="polaroid"><img src="assets/images/cats/107.webp" alt="Чёрный пушистик в маленьком колпачке" loading="lazy"></div>
+            <div class="polaroid"><img src="assets/images/cats/102.webp" alt="Кот ждёт, когда можно будет съесть торт" loading="lazy"><span class="tape"></span></div>
+            <img class="sticker" src="assets/images/decorations/star.svg" alt="">
+            <div class="aside">Да, я реально<br> сделал целый сайт</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" class="page">
+        <article class="newspaper">
+          <div class="mast"><b>Мяу News</b><span>Праздничный выпуск</span><span>Цена • один кусь</span></div>
+          <h2>СРОЧНЫЕ НОВОСТИ</h2>
+          <div class="story">
+            <p>Сегодня свой день рождения отмечает легендарная <span data-name>Бану</span>, также известная под кодовым именем <span data-nick>Шайлушай</span>. Коты по всему миру объявили этот день национальным праздником.</p>
+            <figure><img loading="lazy" src="assets/images/cats/9.webp" alt="Полосатый корреспондент смотрит в камеру"><figcaption>Специальный корреспондент Мяу News</figcaption></figure>
+          </div>
+          <div class="ticker">Эксперты рекомендуют <span data-name>Бану</span> отдыхать, вкусно кушать и не нервничать.</div>
+        </article>
+      </section>
+
+      <section id="gallery" class="page">
+        <h2>Коты, которые пришли<br> тебя <span class="marked">поздравить</span></h2>
+        <p class="hand">Нажми на фото, чтобы рассмотреть поближе</p>
+        <div class="wall"></div>
+      </section>
+
+      <section id="wishes" class="page ruled">
+        <h2>Что тебе сегодня<br> пожелает кот?</h2>
+        <div class="fortune">
+          <div class="polaroid"><img id="oracle" loading="lazy" src="assets/images/cats/87.webp" alt="Кот-предсказатель"><span class="tape"></span></div>
+          <div class="note" aria-live="polite"><p id="wish">Секунду, я подбираю самые важные слова…</p></div>
+        </div>
+        <button class="btn" id="draw"><img src="favicon.svg" alt="">Получить пожелание</button>
+        <p id="progress"></p>
+      </section>
+
+      <section id="cake" class="page">
+        <h2>Загадывай <span class="marked">желание.</span></h2>
+        <p class="hand">Только никому не рассказывай.</p>
+        <div class="dessert">
+          <img class="cake" src="assets/images/decorations/cake.svg" loading="lazy" alt="Розовый торт с вишнями и пятью свечами">
+          <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="polaroid happy" hidden><img loading="lazy" src="assets/images/cats/51.webp" alt="Улыбающийся рыжий кот"></div>
+        </div>
+        <button class="btn" id="blow">Задуть свечи</button>
+        <p class="hand" id="granted" role="status" hidden>Всё, теперь обязано сбыться.</p>
+      </section>
+
+      <section id="game" class="page">
+        <div class="play">
+          <div><h2>Погладь кота</h2>
+            <p class="hand" id="reaction" aria-live="polite">Ну хоть один разочек…</p>
+            <p class="score">Поглаживаний <output id="strokes">0</output></p>
+          </div>
+          <button class="polaroid" id="pet" aria-label="Погладить кота"><img src="assets/images/cats/71.webp" alt="" loading="lazy"><span class="tape"></span></button>
+        </div>
+      </section>
+
+      <section id="certificate" class="page">
+        <div class="document">
+          <canvas width="1600" height="1240" role="img" aria-labelledby="documentText"></canvas>
+          <div class="sr" id="documentText"><h2>Официальный сертификат</h2></div>
+        </div>
+        <a class="btn" id="save" download="Шайлушай.png"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Сохранить как PNG</a>
+      </section>
+
+      <section id="letter" class="page">
+        <article class="paper"><span class="tape"></span><h2></h2></article>
+      </section>
+
+      <section id="final" class="page">
+        <figure class="polaroid"><span class="tape"></span><img id="flowers" loading="lazy" src="assets/images/cats/117.webp" alt="Кот с огромным букетом красных тюльпанов"><img class="sticker" src="assets/images/decorations/star.svg" alt=""></figure>
+        <h2>Всё. Теперь иди праздновать.</h2>
+        <p>Сайт одобрен международным советом котов.</p>
+        <button class="btn" id="hug"><svg aria-hidden="true"><use href="#heart"/></svg>Обнять кота</button>
+      </section>
+      <footer>Сделано специально для <span data-name>Бану</span>, а не для портфолио.</footer>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="caption">
+    <button class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 hidden>О, ты меня нашла.</h2>
+    <img id="full" alt="">
+    <p class="hand" id="caption"></p>
+    <small id="credit"></small>
+  </dialog>
+</body>
+</html>
